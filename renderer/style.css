@@ -1,0 +1,343 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@300;400;500&display=swap');
+
+:root {
+    /* light theme palette */
+    --bg:       #ffffff;
+    --surface:  #f7f7f7;
+    --border:   #cccccc;
+    --gold:     #c9a84c;
+    --gold-dim: #7a6330;
+    --text:     #1a1a1a;
+    --muted:    #666666;
+    --danger:   #c0392b;
+    --green:    #4caf7d;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 14px;
+    min-height: 100vh;
+    padding: 32px 24px;
+}
+
+/* ── Header ───────────────────────────────── */
+.app-header {
+    text-align: center;
+    margin-bottom: 40px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 24px;
+}
+.app-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+}
+.app-header p {
+    color: var(--muted);
+    font-size: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    margin-top: 6px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+/* ── Layout ───────────────────────────────── */
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.col-full { grid-column: 1 / -1; }
+
+/* ── Card ─────────────────────────────────── */
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.card h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--gold);
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* ── Form Elements ────────────────────────── */
+input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    font-size: 13px;
+    padding: 8px 10px;
+    width: 100%;
+    margin-bottom: 8px;
+    transition: border-color 0.15s;
+}
+input::placeholder { color: var(--muted); }
+input:focus {
+    outline: none;
+    border-color: var(--gold-dim);
+}
+
+button {
+    background: var(--gold);
+    border: none;
+    border-radius: 4px;
+    color: #0f0e0c;
+    cursor: pointer;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    padding: 9px 16px;
+    text-transform: uppercase;
+    transition: background 0.15s, opacity 0.15s;
+    width: 100%;
+    margin-top: 2px;
+}
+button:hover  { background: #d4b460; }
+button:active { opacity: 0.8; }
+
+button.secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    margin-top: 8px;
+}
+button.secondary:hover {
+    border-color: var(--gold-dim);
+    color: var(--text);
+    background: transparent;
+}
+
+button.danger {
+    background: transparent;
+    border: 1px solid var(--danger);
+    color: var(--danger);
+    font-size: 10px;
+    padding: 4px 10px;
+    width: auto;
+    margin: 0;
+}
+button.danger:hover { background: rgba(192,57,43,0.12); }
+
+/* ── Dashboard ────────────────────────────── */
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+.stat {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 14px;
+}
+.stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--muted);
+    margin-bottom: 6px;
+}
+.stat-value {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 22px;
+    color: var(--gold);
+}
+.stat-value.with-currency::before {
+    content: "৳ ";
+    font-size: 14px;
+    color: var(--gold-dim);
+}
+
+/* ── Session bar ──────────────────────────── */
+.session-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.session-bar input { margin: 0; }
+.session-bar button { width: auto; margin: 0; }
+.session-info {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 10px;
+}
+.session-info span {
+    color: var(--green);
+    font-weight: 500;
+}
+
+/* ── Search bar ───────────────────────────── */
+.search-bar {
+    margin-bottom: 10px;
+}
+.search-bar input {
+    margin-bottom: 0;
+    border-color: var(--gold-dim);
+    background: var(--bg);
+}
+.search-bar input:focus {
+    border-color: var(--gold);
+}
+
+/* ── Transaction list ─────────────────────── */
+#txnList {
+    list-style: none;
+    max-height: 340px;
+    overflow-y: auto;
+}
+#txnList::-webkit-scrollbar { width: 4px; }
+#txnList::-webkit-scrollbar-track { background: var(--bg); }
+#txnList::-webkit-scrollbar-thumb { background: var(--border); border-radius: 2px; }
+
+#txnList li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--border);
+    padding: 9px 4px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    gap: 10px;
+}
+#txnList li:last-child { border-bottom: none; }
+#txnList li.reversed { opacity: 0.4; text-decoration: line-through; }
+
+.txn-id   { color: var(--gold-dim); min-width: 90px; }
+.txn-type { color: var(--text); min-width: 80px; }
+.txn-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.txn-amt  { min-width: 70px; text-align: right; color: var(--green); }
+.txn-cashier { min-width: 60px; color: var(--muted); font-size: 10px; }
+
+/* ── Error box ────────────────────────────── */
+#errorBox {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: var(--danger);
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    padding: 10px 16px;
+    border-radius: 5px;
+    max-width: 340px;
+    opacity: 0;
+    transition: opacity 0.2s;
+    pointer-events: none;
+}
+#errorBox:not(:empty) { opacity: 1; }
+
+/* ── Report status ────────────────────────── */
+#reportStatus {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--green);
+    margin-top: 8px;
+    word-break: break-all;
+}
+
+/* ── No-session banner ────────────────────── */
+#noSessionBanner {
+    grid-column: 1 / -1;
+    background: rgba(201, 168, 76, 0.08);
+    border: 1px solid var(--gold-dim);
+    border-radius: 6px;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--gold-dim);
+}
+#noSessionBanner.hidden { display: none; }
+#noSessionBanner .banner-icon { font-size: 16px; }
+
+/* Guarded cards dimmed when no session */
+.card.guarded.locked {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+/* ── Fund note ────────────────────────────── */
+.fund-note {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: var(--gold-dim);
+    margin-bottom: 12px;
+    letter-spacing: 0.04em;
+}
+
+/* ── Custom confirm dialog ────────────────── */
+#confirmOverlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15,14,12,0.75);
+    backdrop-filter: blur(2px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+}
+#confirmOverlay.visible { display: flex; }
+.confirm-box {
+    background: var(--surface);
+    border: 1px solid var(--gold-dim);
+    border-radius: 8px;
+    padding: 28px 32px;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+}
+.confirm-icon {
+    font-size: 22px;
+    margin-bottom: 10px;
+}
+.confirm-msg {
+    font-size: 13px;
+    color: var(--text);
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+.confirm-btns {
+    display: flex;
+    gap: 10px;
+}
+.confirm-btns button {
+    flex: 1;
+    margin: 0;
+}
+.confirm-btns button.cancel {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+.confirm-btns button.cancel:hover {
+    border-color: var(--gold-dim);
+    color: var(--text);
+    background: transparent;
+}
+
+hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+        

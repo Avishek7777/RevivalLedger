@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RevivalLedger</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <h1>RevivalLedger</h1>
+      <p>Ledger &amp; Cash Tracking System</p>
+    </header>
+
+    <div class="layout">
+      <!-- ── Dashboard ─────────────────────────── -->
+      <div class="card col-full">
+        <h3>Dashboard</h3>
+        <div class="dashboard">
+          <div class="stat">
+            <div class="stat-label">Tickets Sold</div>
+            <div class="stat-value" id="tickets">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Total Cash</div>
+            <div class="stat-value with-currency" id="cash">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Donations</div>
+            <div class="stat-value with-currency" id="donation">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Fund Balance</div>
+            <div class="stat-value with-currency" id="fund">—</div>
+          </div>
+          <div class="stat">
+            <div class="stat-label">Fund Tickets</div>
+            <div class="stat-value" id="fundTickets">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Session ────────────────────────────── -->
+      <div class="card">
+        <h3>Cashier Session</h3>
+        <div class="session-bar">
+          <input id="cashierName" placeholder="Cashier name" />
+          <button onclick="startSession()">Start</button>
+        </div>
+        <div class="session-info">
+          Active cashier: <span id="activeCashier">None</span>
+        </div>
+      </div>
+
+      <!-- ── PDF Report ─────────────────────────── -->
+      <div class="card">
+        <h3>Reports</h3>
+        <button onclick="exportPDF()">Generate PDF Report</button>
+        <div id="reportStatus"></div>
+      </div>
+
+      <!-- ── No-session banner ─────────────────────── -->
+      <div id="noSessionBanner">
+        <span class="banner-icon">⚠</span>
+        <span
+          >No active cashier session — start a session above to enable
+          transactions.</span
+        >
+      </div>
+
+      <!-- ── Sell Ticket ────────────────────────── -->
+      <div class="card guarded">
+        <h3>Sell Ticket</h3>
+        <input id="saleName" placeholder="Customer name" />
+        <input
+          id="salePhone"
+          type="tel"
+          placeholder="Phone number (optional)"
+        />
+        <input
+          id="saleQty"
+          type="number"
+          placeholder="Number of tickets"
+          min="1"
+        />
+        <button onclick="sellTicket()">Sell Tickets</button>
+      </div>
+
+      <!-- ── Donation + Ticket ──────────────────── -->
+      <div class="card guarded">
+        <h3>Donation + Ticket</h3>
+        <input id="donName" placeholder="Donor name" />
+        <input id="donPhone" type="tel" placeholder="Phone number (optional)" />
+        <input
+          id="donQty"
+          type="number"
+          placeholder="Number of tickets"
+          min="1"
+        />
+        <input
+          id="donPaid"
+          type="number"
+          placeholder="Amount paid (Tk)"
+          min="1"
+        />
+        <button onclick="donationTicket()">Record Donation</button>
+      </div>
+
+      <!-- ── Sponsor Fund ───────────────────────── -->
+      <div class="card guarded">
+        <h3>Add Sponsor Fund</h3>
+        <input id="fundName" placeholder="Sponsor name" />
+        <input
+          id="fundPhone"
+          type="tel"
+          placeholder="Phone number (optional)"
+        />
+        <input
+          id="fundAmount"
+          type="number"
+          placeholder="Amount (Tk)"
+          min="1"
+        />
+        <button onclick="addFund()">Add Fund</button>
+      </div>
+
+      <!-- ── Use Fund ───────────────────────────── -->
+      <div class="card guarded">
+        <h3>Give Ticket from Fund</h3>
+        <p class="fund-note">
+          Issues 1 ticket per transaction · Tk 100 deducted from fund
+        </p>
+        <input id="fundRecName" placeholder="Recipient name" />
+        <input
+          id="fundRecPhone"
+          type="tel"
+          placeholder="Phone number (optional)"
+        />
+        <button onclick="useFund()">Give 1 Ticket</button>
+      </div>
+
+      <!-- ── Transaction History ────────────────── -->
+      <div class="card col-full">
+        <h3>
+          Transaction History
+          <button
+            class="secondary"
+            onclick="loadTransactions()"
+            style="
+              width: auto;
+              float: right;
+              margin: 0;
+              font-size: 10px;
+              padding: 4px 10px;
+            "
+          >
+            Refresh
+          </button>
+        </h3>
+        <div class="search-bar">
+          <input
+            id="txnSearch"
+            placeholder="Search by name or phone number..."
+            oninput="searchTransactions()"
+          />
+        </div>
+        <ul id="txnList"></ul>
+      </div>
+    </div>
+
+    <!-- Custom confirm dialog -->
+    <div id="confirmOverlay">
+      <div class="confirm-box">
+        <div class="confirm-icon">⚠</div>
+        <div class="confirm-msg" id="confirmMsg"></div>
+        <div class="confirm-btns">
+          <button class="cancel" id="confirmNo">Cancel</button>
+          <button class="danger" id="confirmYes">Confirm</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="errorBox"></div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
